@@ -1,280 +1,342 @@
 <!DOCTYPE html>
-<html>
+<html lang="mr">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soham Kadam GK Quiz</title>
 
-    
 <style>
 body {
     margin: 0;
-    background: white;
     font-family: Arial, sans-serif;
+    background: white;
+    text-align: center;
 }
 
 header {
     background: green;
     color: white;
-    text-align: center;
     padding: 25px;
-    font-size: 25px;
+}
+
+.tagline {
+    color: #ffeb3b;
+    font-size: 22px;
     font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+    animation: glow 2s infinite alternate;
 }
 
-.box {
-    margin: 20px;
-    text-align: center;
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px orange;
+    }
+    to {
+        text-shadow: 0 0 15px yellow;
+    }
 }
 
-button {
-    width: 90%;
-    padding: 15px;
-    margin: 8px;
-    background: green;
+.menu {
+    position: sticky;
+    top: 0;
+    background: #222831;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 10;
+}
+
+.menu button {
+    background: #222831;
     color: white;
     border: none;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background: orange;
+    color: black;
+}
+
+.container {
+    padding: 20px;
+}
+
+button.mainbtn {
+    background: #008000;
+    color: white;
+    border: none;
+    padding: 14px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.option {
+    display: block;
+    width: 90%;
+    max-width: 400px;
+    margin: 12px auto;
+    padding: 15px;
+    background: #eeeeee;
+    border: 2px solid #ddd;
     border-radius: 10px;
     font-size: 18px;
+    cursor: pointer;
 }
 
-button:disabled {
-    opacity: 0.8;
+.option:hover {
+    background: #c8f7c5;
 }
 
-#result {
-    font-size: 20px;
-    font-weight: bold;
+#quiz {
+    display: none;
 }
 
+#home {
+    display: block;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-Soham Kadam GK Quiz
+<h1>🏆 Soham Kadam GK Quiz 🏆</h1>
+<p class="tagline">📚 Learn | 🎮 Play | 🏆 Win ✨</p>
 </header>
 
-<div class="box">
+<button class="mainbtn" onclick="toggleMusic()">🎵 Music ON / OFF</button>
 
-<h3 id="number"></h3>
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
 
-<h2 id="question"></h2>
+<nav class="menu">
+<button onclick="home()">🏠 Home</button>
+<button onclick="start('math')">➗ Maths</button>
+<button onclick="start('geo')">🌍 Geography</button>
+<button onclick="start('history')">📜 History</button>
+<button onclick="start('shivaji')">⚔️ Shivaji Maharaj</button>
+</nav>
 
-<div id="answers"></div>
+<div class="container" id="home">
+<h2>🎉 Welcome to GK Quiz! 🎉</h2>
+<p>📖 Choose a subject and start playing!</p>
+</div>
+
+<div class="container" id="quiz">
+
+<h2 id="subject"></h2>
+<h3 id="liveScore">🏆 Score: 0</h3>
+<h3 id="timer">⏱️ Time: 0 sec</h3>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
 
 <p id="result"></p>
 
-<button id="next" onclick="nextQuestion()" style="display:none">
-Next Question
-</button>
-
-<h3 id="score"></h3>
+<button class="mainbtn" onclick="next()">➡️ Next</button>
 
 </div>
 
 <script>
 
-const quiz = [
-{q:"भारताची राजधानी कोणती?",a:["Mumbai","Delhi","Pune","Nashik"],c:1},
-{q:"भारताचा राष्ट्रीय पक्षी कोणता?",a:["Crow","Parrot","Peacock","Eagle"],c:2},
-{q:"भारताचा राष्ट्रीय प्राणी कोणता?",a:["Lion","Tiger","Elephant","Leopard"],c:1},
-{q:"भारताचा राष्ट्रीय फूल कोणते?",a:["Rose","Sunflower","Lotus","Lily"],c:2},
-{q:"भारताचे राष्ट्रगीत कोणते?",a:["Vande Mataram","Jana Gana Mana","Saare Jahan","None"],c:1},
-{q:"सूर्य कोणत्या दिशेला उगवतो?",a:["West","North","South","East"],c:3},
-{q:"पृथ्वीचा उपग्रह कोणता?",a:["Sun","Moon","Mars","Venus"],c:1},
-{q:"भारताचे पहिले पंतप्रधान कोण होते?",a:["Narendra Modi","Rajiv Gandhi","Jawaharlal Nehru","Gandhi"],c:2},
-{q:"भारताचा राष्ट्रीय ध्वज किती रंगांचा आहे?",a:["2","3","4","5"],c:1},
-{q:"पाण्याचे रासायनिक सूत्र काय?",a:["CO2","O2","H2O","NaCl"],c:2},
-
-{q:"जगातील सर्वात मोठा महासागर कोणता?",a:["Indian","Atlantic","Arctic","Pacific"],c:3},
-{q:"भारताचा राष्ट्रीय खेळ म्हणून अधिकृतपणे घोषित खेळ कोणता?",a:["Hockey","Cricket","No official national sport","Football"],c:2},
-{q:"सौरमालेतील सर्वात मोठा ग्रह कोणता?",a:["Earth","Mars","Jupiter","Venus"],c:2},
-{q:"भारताचा स्वातंत्र्यदिन कधी असतो?",a:["26 January","15 August","2 October","1 May"],c:1},
-{q:"भारताचा प्रजासत्ताक दिन कधी असतो?",a:["15 August","2 October","26 January","14 November"],c:2},
-{q:"एका वर्षात किती महिने असतात?",a:["10","11","12","13"],c:2},
-{q:"एका आठवड्यात किती दिवस असतात?",a:["5","6","7","8"],c:2},
-{q:"संगणकाचा मेंदू कोणता?",a:["Mouse","CPU","Keyboard","Monitor"],c:1},
-{q:"ताजमहाल कुठे आहे?",a:["Delhi","Mumbai","Agra","Jaipur"],c:2},
-{q:"महाराष्ट्राची राजधानी कोणती?",a:["Pune","Mumbai","Nagpur","Nashik"],c:1},
-
-{q:"जगातील सर्वात मोठा देश क्षेत्रफळानुसार कोणता?",a:["India","China","Russia","USA"],c:2},
-{q:"भारताचे चलन कोणते?",a:["Dollar","Euro","Rupee","Yen"],c:2},
-{q:"पृथ्वीवर किती खंड आहेत?",a:["5","6","7","8"],c:2},
-{q:"मानवी शरीरात किती हृदये असतात?",a:["1","2","3","4"],c:0},
-{q:"पाण्याचा उकळण्याचा बिंदू किती?",a:["50°C","100°C","150°C","200°C"],c:1},
-{q:"भारताचे राष्ट्रीय फळ कोणते?",a:["Apple","Mango","Banana","Orange"],c:1},
-{q:"महात्मा गांधी यांचा जन्मदिवस कोणता?",a:["15 August","26 January","2 October","14 November"],c:2},
-{q:"चंद्रावर पहिले पाऊल कोणी ठेवले?",a:["Yuri Gagarin","Neil Armstrong","Rakesh Sharma","Buzz Aldrin"],c:1},
-{q:"सूर्य हा काय आहे?",a:["Planet","Star","Satellite","Comet"],c:1},
-{q:"भारताच्या राष्ट्रपतींचे अधिकृत निवासस्थान कोणते?",a:["Parliament","Rashtrapati Bhavan","Red Fort","India Gate"],c:1},
-
-{q:"जगातील सर्वात उंच पर्वत कोणता?",a:["K2","Everest","Kilimanjaro","Alps"],c:1},
-{q:"भारतामध्ये किती राज्ये आहेत?",a:["27","28","29","30"],c:1},
-{q:"महाराष्ट्रात कोणती भाषा बोलली जाते?",a:["Tamil","Marathi","Punjabi","Gujarati"],c:1},
-{q:"भारताचे पहिले राष्ट्रपती कोण होते?",a:["Dr Rajendra Prasad","Nehru","Gandhi","Ambedkar"],c:0},
-{q:"लाल ग्रह कोणता?",a:["Venus","Jupiter","Mars","Saturn"],c:2},
-{q:"जगातील सर्वात मोठा प्राणी कोणता?",a:["Elephant","Blue Whale","Giraffe","Shark"],c:1},
-{q:"इंद्रधनुष्यात किती रंग असतात?",a:["5","6","7","8"],c:2},
-{q:"भारताचे संविधान कधी लागू झाले?",a:["1947","1949","1950","1952"],c:2},
-{q:"भारताचा राष्ट्रीय वृक्ष कोणता?",a:["Neem","Banyan","Mango","Peepal"],c:1},
-{q:"पृथ्वीचा आकार कसा आहे?",a:["Square","Flat","Nearly spherical","Triangle"],c:2},
-
-{q:"जगातील सर्वात मोठा खंड कोणता?",a:["Africa","Asia","Europe","Australia"],c:1},
-{q:"भारताचे राष्ट्रीय गीत कोणते?",a:["Jana Gana Mana","Vande Mataram","Saare Jahan","None"],c:1},
-{q:"भारतातील सर्वात लांब नदी कोणती?",a:["Yamuna","Godavari","Ganga","Narmada"],c:2},
-{q:"संगणकावर टायपिंग कशाने करतात?",a:["Mouse","Keyboard","Speaker","Printer"],c:1},
-{q:"प्रकाशाचा वेग सर्वात जास्त कुठे असतो?",a:["Water","Glass","Vacuum","Air"],c:2},
-{q:"पृथ्वी सूर्याभोवती फिरण्यासाठी किती वेळ घेते?",a:["24 Hours","30 Days","365 Days","12 Hours"],c:2},
-{q:"भारताचा राष्ट्रीय जलचर प्राणी कोणता?",a:["Shark","Ganga Dolphin","Whale","Turtle"],c:1},
-{q:"जगातील सर्वात लहान खंड कोणता?",a:["Asia","Europe","Australia","Africa"],c:2},
-{q:"मानवी शरीरातील रक्त पंप करणारा अवयव?",a:["Lungs","Brain","Heart","Kidney"],c:2},
-{q:"वनस्पती अन्न तयार करण्याची प्रक्रिया?",a:["Respiration","Photosynthesis","Digestion","None"],c:1},
-
-{q:"भारताची आर्थिक राजधानी कोणती?",a:["Delhi","Mumbai","Chennai","Pune"],c:1},
-{q:"पृथ्वीवर सर्वाधिक पाणी कुठे आहे?",a:["Rivers","Lakes","Oceans","Rain"],c:2},
-{q:"भारताचा राष्ट्रीय कवी म्हणून कोणाला ओळखले जाते?",a:["Tagore","Kalidas","Tulsidas","Premchand"],c:0},
-{q:"जगातील सर्वात मोठे वाळवंट कोणते?",a:["Sahara","Gobi","Antarctic Desert","Thar"],c:2},
-{q:"भारतामध्ये रेल्वेची सुरुवात कोणत्या वर्षी झाली?",a:["1853","1900","1947","1950"],c:0},
-{q:"जपानची राजधानी कोणती?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:1},
-{q:"ऑस्ट्रेलियाची राजधानी कोणती?",a:["Sydney","Melbourne","Canberra","Perth"],c:2},
-{q:"भारतीय अंतराळ संस्था कोणती?",a:["NASA","ESA","ISRO","JAXA"],c:2},
-{q:"भारतातील सर्वात मोठे राज्य क्षेत्रफळानुसार?",a:["Maharashtra","Rajasthan","UP","Gujarat"],c:1},
-{q:"भारतातील सर्वात लहान राज्य क्षेत्रफळानुसार?",a:["Goa","Sikkim","Tripura","Manipur"],c:0},
-
-{q:"कशामुळे पाऊस पडतो?",a:["Cloud condensation","Fire","Dust","Wind only"],c:0},
-{q:"प्रौढ माणसाच्या शरीरात साधारण किती हाडे असतात?",a:["106","206","306","406"],c:1},
-{q:"जगातील सर्वात मोठे लोकशाही राष्ट्र कोणते?",a:["USA","India","China","Russia"],c:1},
-{q:"भारताचे पहिले अंतराळवीर कोण?",a:["Kalpana Chawla","Rakesh Sharma","Vikram Sarabhai","Sunita Williams"],c:1},
-{q:"भारताचे राष्ट्रीय चिन्ह कुठून घेतले आहे?",a:["Sanchi","Sarnath","Delhi","Ajanta"],c:1},
-{q:"पृथ्वीच्या वातावरणात सर्वाधिक कोणता वायू आहे?",a:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:2},
-{q:"जगातील सर्वात मोठे फूल कोणते?",a:["Rose","Rafflesia","Lotus","Sunflower"],c:1},
-{q:"कांगारू कोणत्या देशात आढळतात?",a:["India","Australia","Japan","Canada"],c:1},
-{q:"भारताचा राष्ट्रीय सागरी प्राणी?",a:["Dolphin","Shark","Seal","Whale"],c:0},
-{q:"भारताचे राष्ट्रीय बोधवाक्य काय?",a:["Jai Hind","Satyameva Jayate","Vande Mataram","Jana Gana Mana"],c:1},
-
-{q:"जगातील सर्वात मोठे जंगल कोणते?",a:["Amazon Rainforest","Sahara","Black Forest","Gir"],c:0},
-{q:"पृथ्वीवर दिवस आणि रात्र कशामुळे होतात?",a:["Revolution","Rotation","Moon","Clouds"],c:1},
-{q:"भारताचे राष्ट्रीय सण कोणते?",a:["Diwali","Holi","Independence Day","All"],c:3},
-{q:"विजेचा चांगला वाहक कोण?",a:["Plastic","Rubber","Copper","Wood"],c:2},
-{q:"सूर्याच्या सर्वात जवळचा ग्रह कोणता?",a:["Venus","Earth","Mercury","Mars"],c:2},
-{q:"भारताचे सर्वोच्च न्यायालय कुठे आहे?",a:["Mumbai","Delhi","Chennai","Kolkata"],c:1},
-{q:"जगातील सर्वात मोठे सरोवर क्षेत्रफळानुसार?",a:["Lake Superior","Caspian Sea","Lake Victoria","Baikal"],c:1},
-{q:"माउंट एव्हरेस्ट कोणत्या पर्वतरांगेत आहे?",a:["Alps","Himalayas","Andes","Rockies"],c:1},
-{q:"पृथ्वीवरील सर्वात कठीण नैसर्गिक पदार्थ?",a:["Gold","Iron","Diamond","Silver"],c:2},
-{q:"भारताचा राष्ट्रीय मसाला म्हणून प्रसिद्ध कोणता?",a:["Pepper","Turmeric","No official national spice","Chilli"],c:2},
-
-{q:"कॅनडाची राजधानी कोणती?",a:["Toronto","Ottawa","Vancouver","Montreal"],c:1},
-{q:"फ्रान्सची राजधानी कोणती?",a:["Rome","Berlin","Paris","Madrid"],c:2},
-{q:"इंग्लंडची राजधानी कोणती?",a:["London","Liverpool","Manchester","Birmingham"],c:0},
-{q:"ब्राझीलची राजधानी कोणती?",a:["Rio","Sao Paulo","Brasilia","Salvador"],c:2},
-{q:"चीनची राजधानी कोणती?",a:["Shanghai","Beijing","Hong Kong","Wuhan"],c:1},
-{q:"जगातील सर्वात मोठी लोकसंख्या असलेला देश?",a:["India","USA","Russia","Japan"],c:0},
-{q:"जगातील सर्वात खोल महासागर?",a:["Atlantic","Indian","Pacific","Arctic"],c:2},
-{q:"वनस्पती कोणता वायू शोषतात?",a:["Oxygen","Carbon dioxide","Nitrogen","Helium"],c:1},
-{q:"मध कोण तयार करतो?",a:["Ant","Bee","Butterfly","Fly"],c:1},
-{q:"मानवी शरीरातील सर्वात मोठा अवयव?",a:["Heart","Brain","Skin","Liver"],c:2},
-
-{q:"लॅपटॉप हा काय आहे?",a:["Computer","TV","Phone","Camera"],c:0},
-{q:"GPS चा उपयोग कशासाठी होतो?",a:["Cooking","Navigation","Painting","Music"],c:1},
-{q:"Wi-Fi कशासाठी वापरतात?",a:["Internet connection","Cooking","Printing only","Charging"],c:0},
-{q:"भारताचा राष्ट्रीय ध्वज कोणी डिझाइन केला?",a:["Pingali Venkayya","Gandhi","Nehru","Tagore"],c:0},
-{q:"भारतातील पहिली महिला पंतप्रधान कोण?",a:["Pratibha Patil","Indira Gandhi","Sonia Gandhi","Sarojini Naidu"],c:1},
-{q:"भारतातील पहिली महिला राष्ट्रपती कोण?",a:["Indira Gandhi","Pratibha Patil","Droupadi Murmu","Sarojini Naidu"],c:1},
-{q:"जगातील सर्वात मोठा पक्षी कोण?",a:["Eagle","Ostrich","Peacock","Crow"],c:1},
-{q:"जगातील सर्वात वेगवान जमिनीवरील प्राणी?",a:["Lion","Tiger","Cheetah","Horse"],c:2},
-{q:"जगातील सर्वात उंच प्राणी?",a:["Elephant","Camel","Giraffe","Horse"],c:2},
-{q:"आपल्या सौरमालेत किती ग्रह आहेत?",a:["7","8","9","10"],c:1},
-
-{q:"भारताचा राष्ट्रीय पाण्याचा प्राणी?",a:["Dolphin","Crocodile","Turtle","Fish"],c:0},
-{q:"भारताच्या संविधानाचे शिल्पकार म्हणून कोण ओळखले जातात?",a:["Nehru","Dr B R Ambedkar","Gandhi","Patel"],c:1},
-{q:"भारतातील प्रसिद्ध स्मारक ताजमहाल कोणी बांधला?",a:["Akbar","Shah Jahan","Babur","Aurangzeb"],c:1},
-{q:"सूर्यप्रकाशामुळे शरीरात कोणते Vitamin तयार होते?",a:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],c:3},
-{q:"पाण्याचे गोठण्याचे तापमान किती?",a:["0°C","10°C","50°C","100°C"],c:0},
-{q:"जगातील सर्वात मोठे बेट कोणते?",a:["Madagascar","Greenland","Sri Lanka","Borneo"],c:1},
-{q:"भारतामध्ये कोणता समुद्र आहे?",a:["Arabian Sea","Black Sea","Red Sea","Baltic Sea"],c:0},
-{q:"चंद्रावर वातावरण जवळजवळ कसे आहे?",a:["Dense","Very thin","Like Earth","Rainy"],c:1},
-{q:"कशामुळे वस्तू खाली पडतात?",a:["Magnet","Gravity","Sound","Light"],c:1},
-{q:"भारताचा राष्ट्रीय वारसा प्राणी कोणता?",a:["Tiger","Elephant","Lion","Horse"],c:1}
-];
-
-let index = 0;
 let score = 0;
+let index = 0;
+let current = "";
+let seconds = 0;
+let timerInterval;
 
-function loadQuestion() {
-    document.getElementById("number").innerText =
-    "Question " + (index + 1) + " / " + quiz.length;
+const data = {
+
+math: [
+["2 + 2 किती?",["3","4","5","6"],1],
+["5 × 5 किती?",["10","20","25","30"],2],
+["10 - 4 किती?",["5","6","7","8"],1],
+["12 ÷ 3 किती?",["2","3","4","5"],2],
+["9 + 8 किती?",["15","16","17","18"],2]
+],
+
+geo: [
+["भारताची राजधानी कोणती?",["मुंबई","पुणे","दिल्ली","नागपूर"],2],
+["सर्वात मोठा महासागर कोणता?",["अटलांटिक","प्रशांत","हिंदी","आर्क्टिक"],1],
+["महाराष्ट्राची राजधानी?",["पुणे","मुंबई","नाशिक","सातारा"],1],
+["भारतामध्ये किती राज्ये आहेत?",["28","29","30","27"],0],
+["पृथ्वीचा आकार कसा आहे?",["चौरस","गोलाकार","त्रिकोणी","सपाट"],1]
+],
+
+history: [
+["भारत स्वतंत्र कधी झाला?",["1945","1947","1950","1939"],1],
+["ताजमहाल कोणी बांधला?",["अकबर","शाहजहान","बाबर","औरंगजेब"],1],
+["भारताचे पहिले पंतप्रधान कोण?",["गांधी","नेहरू","पटेल","आंबेडकर"],1],
+["1857 चा उठाव कोणत्या वर्षी झाला?",["1857","1947","1905","1757"],0],
+["अशोक कोणत्या राजवंशाचा होता?",["मौर्य","गुप्त","चोल","पल्लव"],0]
+],
+
+shivaji: [
+["शिवाजी महाराजांचा जन्म कुठे झाला?",["रायगड","शिवनेरी","प्रतापगड","पन्हाळा"],1],
+["शिवाजी महाराजांचा जन्म कोणत्या वर्षी झाला?",["1630","1650","1620","1640"],0],
+["शिवाजी महाराजांच्या आईचे नाव?",["सईबाई","जिजाबाई","ताराबाई","येसूबाई"],1],
+["शिवाजी महाराजांचा राज्याभिषेक कधी झाला?",["1674","1665","1680","1659"],0],
+["शिवाजी महाराजांचे वडील कोण?",["शाहजी राजे","संभाजी","बाजी","तानाजी"],0]
+]
+
+};
+
+function home() {
+    clearInterval(timerInterval);
+    document.getElementById("home").style.display = "block";
+    document.getElementById("quiz").style.display = "none";
+}
+
+function start(type) {
+
+    current = type;
+    index = 0;
+    score = 0;
+    seconds = 0;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+
+    document.getElementById("liveScore").innerText = "🏆 Score: 0";
+    document.getElementById("result").innerText = "";
+
+    let names = {
+        math: "➗ Maths",
+        geo: "🌍 Geography",
+        history: "📜 History",
+        shivaji: "⚔️ Shivaji Maharaj"
+    };
+
+    document.getElementById("subject").innerText = names[type];
+
+    startTimer();
+    load();
+}
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+    seconds = 0;
+
+    document.getElementById("timer").innerText = "⏱️ Time: 0 sec";
+
+    timerInterval = setInterval(function() {
+
+        seconds++;
+
+        document.getElementById("timer").innerText =
+        "⏱️ Time: " + seconds + " sec";
+
+    }, 1000);
+}
+
+function load() {
+
+    let q = data[current][index];
 
     document.getElementById("question").innerText =
-    quiz[index].q;
+    "❓ Q" + (index + 1) + ": " + q[0];
 
     document.getElementById("result").innerText = "";
 
-    document.getElementById("next").style.display = "none";
-
-    let box = document.getElementById("answers");
+    let box = document.getElementById("options");
     box.innerHTML = "";
 
-    quiz[index].a.forEach((answer, i) => {
+    q[1].forEach((option,i) => {
+
         let btn = document.createElement("button");
-        btn.innerText = answer;
+
+        btn.innerText = "🔹 " + option;
+        btn.className = "option";
 
         btn.onclick = function() {
-            checkAnswer(i, btn);
+            check(i,btn);
         };
 
         box.appendChild(btn);
+
     });
 
-    document.getElementById("score").innerText =
-    "Score: " + score;
 }
 
-function checkAnswer(i, btn) {
-    let buttons = document.querySelectorAll("#answers button");
+function check(i,btn) {
+
+    let correct = data[current][index][2];
+
+    let buttons = document.querySelectorAll(".option");
 
     buttons.forEach(b => b.disabled = true);
 
-    if(i === quiz[index].c) {
-        btn.style.background = "blue";
-        document.getElementById("result").innerText =
-        "Correct Answer!";
+    if(i === correct) {
+
         score++;
-    } else {
-        btn.style.background = "red";
+
         document.getElementById("result").innerText =
-        "Wrong! Correct: " + quiz[index].a[quiz[index].c];
+        "🎉✅ Correct Answer!";
+
+        btn.style.background = "lightgreen";
+
+    } else {
+
+        document.getElementById("result").innerText =
+        "❌ Wrong Answer!";
+
+        btn.style.background = "salmon";
+
+        buttons[correct].style.background = "lightgreen";
+
     }
 
-    document.getElementById("score").innerText =
-    "Score: " + score;
+    document.getElementById("liveScore").innerText =
+    "🏆 Score: " + score;
 
-    document.getElementById("next").style.display = "block";
 }
 
-function nextQuestion() {
+function next() {
+
     index++;
 
-    if(index >= quiz.length) {
+    if(index >= data[current].length) {
+
+        clearInterval(timerInterval);
+
         document.getElementById("question").innerText =
-        "Quiz Completed!";
+        "🎉 Quiz Completed!";
 
-        document.getElementById("answers").innerHTML = "";
-
-        document.getElementById("number").innerText = "";
+        document.getElementById("options").innerHTML = "";
 
         document.getElementById("result").innerText =
-        "Your Final Score: " + score + " / " + quiz.length;
+        "🏆 Final Score: " + score +
+        " / " + data[current].length +
+        " | ⏱️ " + seconds + " sec";
 
-        document.getElementById("next").style.display = "none";
         return;
     }
 
-    loadQuestion();
+    load();
+
 }
 
-loadQuestion();
+function toggleMusic() {
+
+    let music = document.getElementById("music");
+
+    if(music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+
+}
 
 </script>
+
 </body>
 </html>
