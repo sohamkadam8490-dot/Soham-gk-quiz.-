@@ -6,98 +6,115 @@
 <title>Soham Kadam GK Quiz</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: white;
-    text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff;
+ color:#222;
 }
-
-header {
-    background: green;
-    color: white;
-    padding: 25px;
+header{
+ background:#087b35;
+ color:white;
+ text-align:center;
+ padding:22px 10px;
 }
-
-.tagline {
-    color: #ffeb3b;
-    font-size: 22px;
-    font-weight: bold;
-    text-shadow: 2px 2px 5px black;
-    animation: glow 2s infinite alternate;
+header h1{margin:0}
+.tagline{
+ color:yellow;
+ font-weight:bold;
+ margin-top:10px;
 }
-
-@keyframes glow {
-    from {
-        text-shadow: 0 0 5px orange;
-    }
-    to {
-        text-shadow: 0 0 15px yellow;
-    }
+nav{
+ background:#17212b;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-
-.menu {
-    position: sticky;
-    top: 0;
-    background: #222831;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    z-index: 10;
+nav button{
+ background:#263746;
+ color:white;
+ border:0;
+ padding:14px;
+ margin:3px;
+ border-radius:5px;
+ cursor:pointer;
 }
-
-.menu button {
-    background: #222831;
-    color: white;
-    border: none;
-    padding: 15px;
-    font-size: 16px;
-    cursor: pointer;
+nav button:hover{background:#087b35}
+section{
+ display:none;
+ max-width:1000px;
+ margin:auto;
+ padding:18px;
 }
-
-.menu button:hover {
-    background: orange;
-    color: black;
+section.active{display:block}
+.card,.dpr-page{
+ border:1px solid #ddd;
+ border-radius:9px;
+ padding:18px;
+ margin:15px 0;
+ background:#fff;
 }
-
-.container {
-    padding: 20px;
+.card{background:#f2f8f3}
+h2,h3{color:#087b35}
+.mainbtn{
+ background:#087b35;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:6px;
+ cursor:pointer;
 }
-
-button.mainbtn {
-    background: #008000;
-    color: white;
-    border: none;
-    padding: 14px;
-    margin: 10px;
-    border-radius: 10px;
-    font-size: 17px;
-    cursor: pointer;
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:13px;
+ margin:8px 0;
+ background:#e9f2ec;
+ border:1px solid #a8cbb1;
+ border-radius:7px;
+ cursor:pointer;
 }
-
-.option {
-    display: block;
-    width: 90%;
-    max-width: 400px;
-    margin: 12px auto;
-    padding: 15px;
-    background: #eeeeee;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 18px;
-    cursor: pointer;
+.correct{background:#a8e6b5}
+.wrong{background:#ffbaba}
+.project-title{
+ background:#087b35;
+ color:white;
+ text-align:center;
+ padding:22px;
+ border-radius:10px;
 }
-
-.option:hover {
-    background: #c8f7c5;
+.project-title h2{color:yellow}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:12px 0;
 }
-
-#quiz {
-    display: none;
+td,th{
+ border:1px solid #999;
+ padding:10px;
+ text-align:left;
 }
-
-#home {
-    display: block;
+th{background:#e2f1e5}
+.dpr-page h2{
+ border-bottom:2px solid #087b35;
+ padding-bottom:8px;
+}
+footer{
+ background:#17212b;
+ color:white;
+ text-align:center;
+ padding:18px;
+ margin-top:25px;
+}
+@media print{
+ nav,header,footer,.no-print{display:none!important}
+ section{display:block!important}
+ .dpr-page{page-break-after:always}
 }
 </style>
 </head>
@@ -106,236 +123,980 @@ button.mainbtn {
 
 <header>
 <h1>🏆 Soham Kadam GK Quiz 🏆</h1>
-<p class="tagline">📚 Learn | 🎮 Play | 🏆 Win ✨</p>
+<div class="tagline">📚 Learn | 🎮 Play | 🏆 Win ✨</div>
 </header>
 
-<button class="mainbtn" onclick="toggleMusic()">🎵 Music ON / OFF</button>
-
-<audio id="music" loop>
-<source src="song.mp3" type="audio/mpeg">
-</audio>
-
-<nav class="menu">
-<button onclick="home()">🏠 Home</button>
-<button onclick="start('math')">➗ Maths</button>
-<button onclick="start('geo')">🌍 Geography</button>
-<button onclick="start('history')">📜 History</button>
-<button onclick="start('shivaji')">⚔️ Shivaji Maharaj</button>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="start('math')">गणित Q</button>
+<button onclick="start('geo')">Geography Q</button>
+<button onclick="start('history')">History Q</button>
+<button onclick="start('shivaji')">Shivaji Maharaj Q</button>
+<button onclick="showPage('projects')">📘 My Projects</button>
 </nav>
 
-<div class="container" id="home">
-<h2>🎉 Welcome to GK Quiz! 🎉</h2>
-<p>📖 Choose a subject and start playing!</p>
+<section id="home" class="active">
+<div class="card" style="text-align:center">
+<h2>Welcome to Soham Kadam GK Quiz!</h2>
+<p>ज्ञान मिळवा, प्रश्न सोडवा आणि तुमचा Score वाढवा!</p>
+<button class="mainbtn" onclick="showPage('projects')">
+📘 My Projects
+</button>
 </div>
+</section>
 
-<div class="container" id="quiz">
-
-<h2 id="subject"></h2>
-<h3 id="liveScore">🏆 Score: 0</h3>
-<h3 id="timer">⏱️ Time: 0 sec</h3>
-
+<section id="quiz">
+<div class="card">
+<h2 id="subject">Quiz</h2>
+<p>Score: <b id="score">0</b></p>
+<p>Time: <b id="timer">20</b> सेकंद</p>
 <h3 id="question"></h3>
-
 <div id="options"></div>
-
 <p id="result"></p>
-
-<button class="mainbtn" onclick="next()">➡️ Next</button>
-
+<button class="mainbtn" onclick="next()">Next Question</button>
+<button class="mainbtn" onclick="showPage('home')">Home</button>
 </div>
+</section>
+
+<section id="projects">
+
+<div class="project-title">
+<h1>📘 MY PROJECTS</h1>
+<h2>LOOFAH NATURAL SPONGE</h2>
+<p>DETAILED PROJECT REPORT (DPR)</p>
+<p>SPACE X GROUP | 2026–27</p>
+</div>
+
+<div class="dpr-page" style="text-align:center">
+<h1>प्रकल्प अहवाल</h1>
+<h2>नैसर्गिक लूफा स्पंज निर्मिती प्रकल्प</h2>
+<h3>LOOFAH – NATURAL SPONGE</h3>
+<br>
+<p><b>शाळा:</b> न्यू इंग्लिश स्कूल, दानोलेवाडी</p>
+<p><b>वर्ग:</b> नववी</p>
+<p><b>गट:</b> SpaceX</p>
+<p><b>शैक्षणिक वर्ष:</b> 2026–27</p>
+<h3>प्रकल्पातील विद्यार्थी</h3>
+<p>समृद्धी गणेश शिंदे – Group Leader</p>
+<p>सोहम बापुरा कदम – Member</p>
+<p>ओंकार शुंगाडे – Member</p>
+<p>साहिल बोराटे – Member</p>
+<br>
+<p><b>मार्गदर्शक शिक्षक:</b> सुरेश कदम सर</p>
+</div>
+
+<div class="dpr-page">
+<h2>1. प्रमाणपत्र (Certificate)</h2>
+<p>प्रमाणित करण्यात येते की SpaceX गटातील विद्यार्थ्यांनी शैक्षणिक वर्ष 2026–27 मध्ये Loofah Natural Sponge हा प्रकल्प तयार केला आहे.</p>
+<p>या प्रकल्पामध्ये विद्यार्थ्यांनी नैसर्गिक लूफा स्पंजची माहिती, उत्पादन प्रक्रिया, खर्च, विक्री आणि नफा यांचा अभ्यास केला आहे.</p>
+<br>
+<p>शिक्षकांची सही: ______________</p>
+<p>दिनांक: ______________</p>
+</div>
+
+<div class="dpr-page">
+<h2>2. आभार प्रदर्शन</h2>
+<p>हा प्रकल्प पूर्ण करण्यासाठी मार्गदर्शन करणारे आमचे शिक्षक सुरेश कदम सर यांचे आम्ही मनःपूर्वक आभार मानतो.</p>
+<p>तसेच शाळेचे मुख्याध्यापक, पालक आणि सहकार्य करणाऱ्या सर्व व्यक्तींचे आभार मानतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>3. अनुक्रमणिका</h2>
+<table>
+<tr><th>अ.क्र.</th><th>विभाग</th></tr>
+<tr><td>1</td><td>प्रस्तावना</td></tr>
+<tr><td>2</td><td>उद्दिष्टे</td></tr>
+<tr><td>3</td><td>लूफा वनस्पतीची माहिती</td></tr>
+<tr><td>4</td><td>कच्चा माल व साहित्य</td></tr>
+<tr><td>5</td><td>उत्पादनाची माहिती</td></tr>
+<tr><td>6</td><td>उत्पादन प्रक्रिया</td></tr>
+<tr><td>7</td><td>3P Business Model</td></tr>
+<tr><td>8</td><td>गुणवत्ता व सुरक्षितता</td></tr>
+<tr><td>9</td><td>फायदे व मर्यादा</td></tr>
+<tr><td>10</td><td>उपयोग व पर्यावरण</td></tr>
+<tr><td>11</td><td>बाजारपेठ व ग्राहक</td></tr>
+<tr><td>12</td><td>चार स्पंजचा खर्च व नफा</td></tr>
+<tr><td>13</td><td>व्यवसाय नियोजन</td></tr>
+<tr><td>14</td><td>निष्कर्ष</td></tr>
+<tr><td>15</td><td>संदर्भ</td></tr>
+</table>
+</div>
+
+<div class="dpr-page">
+<h2>4. प्रस्तावना (Introduction)</h2>
+<p>आजच्या काळात अनेक वस्तू प्लास्टिक आणि कृत्रिम पदार्थांपासून तयार केल्या जातात. त्यामुळे कचऱ्याची समस्या निर्माण होऊ शकते.</p>
+<p>लूफा ही एक वेलवर्गीय वनस्पती आहे. तिचे पूर्ण वाढलेले आणि वाळलेले फळ स्वच्छ केल्यानंतर त्यातील तंतुमय जाळीचा वापर नैसर्गिक स्पंज म्हणून करता येतो.</p>
+<p>या प्रकल्पामध्ये नैसर्गिक स्पंज तयार करण्याची पद्धत, त्याची गुणवत्ता, उपयोग आणि व्यवसायाची शक्यता यांचा अभ्यास केला आहे.</p>
+</div>
+
+<div class="dpr-page">
+<h2>5. प्रकल्पाची उद्दिष्टे (Objectives)</h2>
+<ul>
+<li>लूफा वनस्पतीची माहिती मिळवणे.</li>
+<li>नैसर्गिक स्पंज तयार करण्याची प्रक्रिया समजून घेणे.</li>
+<li>स्थानिक कच्च्या मालाचा वापर अभ्यासणे.</li>
+<li>उत्पादनाची गुणवत्ता समजून घेणे.</li>
+<li>उत्पादन खर्च आणि नफा मोजणे.</li>
+<li>लघुउद्योगाची माहिती मिळवणे.</li>
+<li>पर्यावरणपूरक पर्यायांचा अभ्यास करणे.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>6. लूफा वनस्पतीची माहिती</h2>
+<p>लूफा ही Cucurbitaceae कुटुंबातील वेलवर्गीय वनस्पती आहे. तिला फळे येतात. पूर्ण वाढलेले आणि वाळलेले फळ स्वच्छ केल्यावर त्यातील तंतुमय भाग स्पंज म्हणून वापरता येतो.</p>
+<p>या वनस्पतीच्या वाढीसाठी योग्य सूर्यप्रकाश, पाणी, माती आणि आधार आवश्यक असतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>7. कच्चा माल व आवश्यक साहित्य</h2>
+<ul>
+<li>वाळलेली लूफा फळे</li>
+<li>स्वच्छ पाणी</li>
+<li>स्वच्छता साहित्य</li>
+<li>कात्री किंवा योग्य कापण्याचे साधन</li>
+<li>वाळवण्यासाठी स्वच्छ जागा</li>
+<li>पॅकिंगसाठी कागदी पिशव्या</li>
+<li>लेबल व माहितीपत्रक</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>8. उत्पादनाची माहिती (Product Details)</h2>
+<p><b>उत्पादनाचे नाव:</b> Natural Loofah Sponge</p>
+<p><b>उत्पादनाचा प्रकार:</b> नैसर्गिक तंतुमय स्पंज</p>
+<p><b>कच्चा माल:</b> वाळलेले लूफा फळ</p>
+<p>हा स्पंज आंघोळीसाठी, घरातील स्वच्छतेसाठी आणि हस्तकलेसाठी वापरता येतो. प्रत्येक उपयोगासाठी वेगळा स्पंज ठेवणे योग्य आहे.</p>
+</div>
+
+<div class="dpr-page">
+<h2>9. उत्पादन प्रक्रिया (Manufacturing Process)</h2>
+<ol>
+<li>पूर्ण वाढलेली लूफा फळे निवडणे.</li>
+<li>फळे योग्य प्रकारे वाळवणे.</li>
+<li>बाहेरील सुकलेले आवरण काढणे.</li>
+<li>बिया वेगळ्या करणे.</li>
+<li>तंतुमय भाग स्वच्छ पाण्याने धुणे.</li>
+<li>स्पंज पूर्णपणे वाळवणे.</li>
+<li>आवश्यक आकारात तयार करणे.</li>
+<li>स्वच्छ पॅकिंग करून लेबल लावणे.</li>
+</ol>
+<p><b>सुरक्षितता:</b> कात्री व इतर साधनांचा वापर शिक्षक किंवा मोठ्या व्यक्तींच्या मार्गदर्शनाखाली करावा.</p>
+</div>
+
+<div class="dpr-page">
+<h2>10. 3P Business Model</h2>
+<h3>1. PRODUCT – उत्पादन</h3>
+<p>नैसर्गिक लूफा स्पंज तयार करणे आणि ग्राहकांना उपलब्ध करून देणे.</p>
+<h3>2. PROCESS – प्रक्रिया</h3>
+<p>लूफा फळांची निवड, वाळवणे, स्वच्छता, आकार देणे आणि पॅकिंग करणे.</p>
+<h3>3. PROFIT – नफा</h3>
+<p>एकूण विक्री रकमेतून एकूण खर्च वजा केल्यानंतर नफा मिळतो.</p>
+<p><b>नफा = एकूण विक्री – एकूण खर्च</b></p>
+</div>
+
+<div class="dpr-page">
+<h2>11. गुणवत्ता व सुरक्षितता</h2>
+<ul>
+<li>स्पंज स्वच्छ आणि पूर्णपणे वाळलेला असावा.</li>
+<li>त्याला बुरशी किंवा कुबट वास नसावा.</li>
+<li>पॅकिंग स्वच्छ असावे.</li>
+<li>वापरानंतर स्पंज धुऊन हवेशीर जागी वाळवावा.</li>
+<li>त्वचेवर त्रास जाणवल्यास वापरणे थांबवावे.</li>
+<li>वेगवेगळ्या उपयोगांसाठी वेगळे स्पंज ठेवावेत.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>12. फायदे व मर्यादा</h2>
+<h3>फायदे</h3>
+<ul>
+<li>वनस्पतीपासून मिळणारा नैसर्गिक पदार्थ.</li>
+<li>योग्य परिस्थितीत जैवविघटनशील होऊ शकतो.</li>
+<li>स्थानिक उत्पादनाची संधी.</li>
+<li>हस्तकला व स्वच्छतेसाठी उपयोग.</li>
+</ul>
+<h3>मर्यादा</h3>
+<ul>
+<li>योग्य वाळवण आणि साठवण आवश्यक.</li>
+<li>ओलावा राहिल्यास बुरशी येऊ शकते.</li>
+<li>प्रत्येक फळाचा आकार सारखा नसतो.</li>
+<li>बाजारातील मागणी बदलू शकते.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>13. उपयोग व पर्यावरणीय फायदे</h2>
+<p>लूफा स्पंजचा वापर आंघोळीसाठी, घरातील स्वच्छतेसाठी आणि सजावटीच्या वस्तू तयार करण्यासाठी करता येतो.</p>
+<p>वनस्पतीजन्य तंतूंचा वापर केल्यामुळे काही कृत्रिम स्पंजना पर्याय मिळू शकतो. योग्य परिस्थितीत लूफा तंतूंचे जैवविघटन होऊ शकते.</p>
+<p>मात्र उत्पादन, वाहतूक आणि पॅकेजिंग यांचाही पर्यावरणावर परिणाम होऊ शकतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>14. बाजारपेठ व विक्री नियोजन</h2>
+<h3>संभाव्य ग्राहक</h3>
+<ul>
+<li>घरगुती ग्राहक</li>
+<li>स्थानिक दुकाने</li>
+<li>नैसर्गिक उत्पादनांमध्ये रस असणारे ग्राहक</li>
+<li>हस्तकला करणारे लोक</li>
+</ul>
+<h3>विक्रीची ठिकाणे</h3>
+<ul>
+<li>स्थानिक बाजारपेठ</li>
+<li>शाळेचे प्रदर्शन</li>
+<li>स्थानिक दुकाने</li>
+</ul>
+<p>विक्री करण्यापूर्वी ग्राहकांची मागणी, उत्पादनाची गुणवत्ता आणि योग्य किंमत तपासावी.</p>
+</div>
+
+<div class="dpr-page">
+<h2>15. चार Loofah Sponge तयार करण्याचा खर्च</h2>
+<table>
+<tr><th>खर्चाचा प्रकार</th><th>रक्कम</th></tr>
+<tr><td>4 लूफा फळे</td><td>₹40</td></tr>
+<tr><td>स्वच्छता साहित्य</td><td>₹5</td></tr>
+<tr><td>पाणी व वीज</td><td>₹5</td></tr>
+<tr><td>पॅकिंग</td><td>₹20</td></tr>
+<tr><td>लेबल</td><td>₹5</td></tr>
+<tr><td>वाहतूक</td><td>₹10</td></tr>
+<tr><td>मजुरीचा अंदाज</td><td>₹20</td></tr>
+<tr><th>एकूण खर्च</th><th>₹105</th></tr>
+</table>
+
+<h3>विक्री आणि नफा</h3>
+<table>
+<tr><th>माहिती</th><th>रक्कम</th></tr>
+<tr><td>तयार स्पंज</td><td>4</td></tr>
+<tr><td>एका स्पंजची विक्री किंमत</td><td>₹40</td></tr>
+<tr><td>एकूण विक्री</td><td>₹160</td></tr>
+<tr><td>एकूण खर्च</td><td>₹105</td></tr>
+<tr><th>एकूण नफा</th><th>₹55</th></tr>
+</table>
+
+<p><b>गणना:</b></p>
+<p>एकूण विक्री = 4 × ₹40 = ₹160</p>
+<p>नफा = ₹160 - ₹105 = ₹55</p>
+<p>एका स्पंजचा अंदाजे खर्च = ₹105 ÷ 4 = ₹26.25</p>
+<p><b>टीप:</b> वरील रक्कम केवळ उदाहरणासाठी आहे. प्रत्यक्ष खर्च स्थानिक दरांनुसार बदलू शकतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>16. व्यवसाय नियोजन (Business Planning)</h2>
+<table>
+<tr><th>टप्पा</th><th>काम</th></tr>
+<tr><td>1</td><td>बाजारपेठेचा अभ्यास</td></tr>
+<tr><td>2</td><td>कच्च्या मालाची उपलब्धता</td></tr>
+<tr><td>3</td><td>उत्पादन तयार करणे</td></tr>
+<tr><td>4</td><td>गुणवत्ता तपासणे</td></tr>
+<tr><td>5</td><td>पॅकिंग करणे</td></tr>
+<tr><td>6</td><td>विक्री किंमत ठरवणे</td></tr>
+<tr><td>7</td><td>विक्री व नफा मोजणे</td></tr>
+</table>
+</div>
+
+<div class="dpr-page">
+<h2>17. निष्कर्ष (Conclusion)</h2>
+<p>या प्रकल्पातून आम्हाला लूफा वनस्पतीपासून नैसर्गिक स्पंज तयार करण्याची माहिती मिळाली. तसेच उत्पादन प्रक्रिया, गुणवत्ता, बाजारपेठ आणि खर्च-नफा यांचा अभ्यास करता आला.</p>
+<p>नैसर्गिक साधनसंपत्तीचा योग्य वापर करून लघुउद्योगाची संधी निर्माण होऊ शकते, हे या प्रकल्पातून समजले.</p>
+</div>
+
+<div class="dpr-page">
+<h2>18. संदर्भ (References)</h2>
+<ul>
+<li>शालेय विज्ञान पाठ्यपुस्तक</li>
+<li>शिक्षकांचे मार्गदर्शन</li>
+<li>लूफा वनस्पतीविषयी शैक्षणिक माहिती</li>
+<li>कृषीविषयक संदर्भ साहित्य</li>
+</ul>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>धन्यवाद!</h2>
+<h3>SPACE X GROUP</h3>
+<p>New English School, Danolewadi</p>
+<button class="mainbtn no-print" onclick="window.print()">
+📄 Print / Save PDF
+</button>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Soham Kadam | Learn.Play.Win</p>
+</footer>
 
 <script>
-
-let score = 0;
-let index = 0;
-let current = "";
-let seconds = 0;
-let timerInterval;
-
-const data = {
-
-math: [
-["2 + 2 किती?",["3","4","5","6"],1],
-["5 × 5 किती?",["10","20","25","30"],2],
-["10 - 4 किती?",["5","6","7","8"],1],
-["12 ÷ 3 किती?",["2","3","4","5"],2],
-["9 + 8 किती?",["15","16","17","18"],2]
+const data={
+math:[
+{q:"5 + 7 किती?",o:["10","12","13","14"],a:1},
+{q:"10 × 5 किती?",o:["40","45","50","55"],a:2},
+{q:"100 ÷ 10 किती?",o:["5","10","15","20"],a:1},
+{q:"5 चा वर्ग किती?",o:["10","15","20","25"],a:3},
+{q:"12 + 8 किती?",o:["18","19","20","21"],a:2}
 ],
-
-geo: [
-["भारताची राजधानी कोणती?",["मुंबई","पुणे","दिल्ली","नागपूर"],2],
-["सर्वात मोठा महासागर कोणता?",["अटलांटिक","प्रशांत","हिंदी","आर्क्टिक"],1],
-["महाराष्ट्राची राजधानी?",["पुणे","मुंबई","नाशिक","सातारा"],1],
-["भारतामध्ये किती राज्ये आहेत?",["28","29","30","27"],0],
-["पृथ्वीचा आकार कसा आहे?",["चौरस","गोलाकार","त्रिकोणी","सपाट"],1]
+geo:[
+{q:"महाराष्ट्राची राजधानी कोणती?",o:["पुणे","मुंबई","नाशिक","नागपूर"],a:1},
+{q:"भारताचे क्षेत्रफळाने सर्वात मोठे राज्य कोणते?",o:["महाराष्ट्र","राजस्थान","गोवा","केरळ"],a:1},
+{q:"सह्याद्री पर्वत कोणत्या भागात आहे?",o:["पश्चिम भारत","उत्तर भारत","पूर्व भारत","दक्षिण भारत"],a:0},
+{q:"भारताचा राष्ट्रीय प्राणी कोणता?",o:["सिंह","वाघ","हत्ती","घोडा"],a:1},
+{q:"गोदावरी नदीचा उगम कुठे होतो?",o:["महाबळेश्वर","त्र्यंबकेश्वर","पुणे","सातारा"],a:1}
 ],
-
-history: [
-["भारत स्वतंत्र कधी झाला?",["1945","1947","1950","1939"],1],
-["ताजमहाल कोणी बांधला?",["अकबर","शाहजहान","बाबर","औरंगजेब"],1],
-["भारताचे पहिले पंतप्रधान कोण?",["गांधी","नेहरू","पटेल","आंबेडकर"],1],
-["1857 चा उठाव कोणत्या वर्षी झाला?",["1857","1947","1905","1757"],0],
-["अशोक कोणत्या राजवंशाचा होता?",["मौर्य","गुप्त","चोल","पल्लव"],0]
+history:[
+{q:"भारताला स्वातंत्र्य कधी मिळाले?",o:["1945","1946","1947","1950"],a:2},
+{q:"भारतीय संविधान कधी लागू झाले?",o:["15 ऑगस्ट","26 जानेवारी","2 ऑक्टोबर","1 मे"],a:1},
+{q:"महात्मा गांधी यांना काय म्हणतात?",o:["नेताजी","राष्ट्रपिता","लोकमान्य","गुरुजी"],a:1},
+{q:"ताजमहाल कोणी बांधला?",o:["अकबर","शाहजहान","बाबर","औरंगजेब"],a:1},
+{q:"भारत छोडो आंदोलन कोणत्या वर्षी झाले?",o:["1920","1930","1942","1947"],a:2}
 ],
-
-shivaji: [
-["शिवाजी महाराजांचा जन्म कुठे झाला?",["रायगड","शिवनेरी","प्रतापगड","पन्हाळा"],1],
-["शिवाजी महाराजांचा जन्म कोणत्या वर्षी झाला?",["1630","1650","1620","1640"],0],
-["शिवाजी महाराजांच्या आईचे नाव?",["सईबाई","जिजाबाई","ताराबाई","येसूबाई"],1],
-["शिवाजी महाराजांचा राज्याभिषेक कधी झाला?",["1674","1665","1680","1659"],0],
-["शिवाजी महाराजांचे वडील कोण?",["शाहजी राजे","संभाजी","बाजी","तानाजी"],0]
+shivaji:[
+{q:"छत्रपती शिवाजी महाराजांचा जन्म कुठे झाला?",o:["रायगड","शिवनेरी","प्रतापगड","सिंहगड"],a:1},
+{q:"शिवाजी महाराजांच्या आईचे नाव काय?",o:["ताराबाई","जिजाबाई","येसूबाई","सईबाई"],a:1},
+{q:"शिवाजी महाराजांचा राज्याभिषेक कुठे झाला?",o:["रायगड","पन्हाळा","शिवनेरी","राजगड"],a:0},
+{q:"शिवाजी महाराजांचे वडील कोण?",o:["शहाजी राजे","संभाजी राजे","मालोजी राजे","बाजीराव"],a:0},
+{q:"शिवाजी महाराजांची राजधानी कोणती होती?",o:["पुणे","रायगड","सातारा","कोल्हापूर"],a:1}
 ]
-
 };
 
-function home() {
-    clearInterval(timerInterval);
-    document.getElementById("home").style.display = "block";
-    document.getElementById("quiz").style.display = "none";
+let current=[],index=0,score=0,time=20,clock;
+
+function showPage(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ clearInterval(clock);
+ window.scrollTo(0,0);
 }
 
-function start(type) {
-
-    current = type;
-    index = 0;
-    score = 0;
-    seconds = 0;
-
-    document.getElementById("home").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-
-    document.getElementById("liveScore").innerText = "🏆 Score: 0";
-    document.getElementById("result").innerText = "";
-
-    let names = {
-        math: "➗ Maths",
-        geo: "🌍 Geography",
-        history: "📜 History",
-        shivaji: "⚔️ Shivaji Maharaj"
-    };
-
-    document.getElementById("subject").innerText = names[type];
-
-    startTimer();
-    load();
+function start(type){
+ current=data[type];
+ index=0;
+ score=0;
+ document.getElementById("score").innerText=score;
+ const names={
+ math:"गणित Quiz",
+ geo:"Geography Quiz",
+ history:"History Quiz",
+ shivaji:"Shivaji Maharaj Quiz"
+ };
+ document.getElementById("subject").innerText=names[type];
+ showPage("quiz");
+ load();
 }
 
-function startTimer() {
+function load(){
+ clearInterval(clock);
+ time=20;
+ document.getElementById("timer").innerText=time;
+ document.getElementById("result").innerText="";
+ document.getElementById("question").innerText=
+ "Question "+(index+1)+"/"+current.length+": "+current[index].q;
 
-    clearInterval(timerInterval);
-    seconds = 0;
+ let box=document.getElementById("options");
+ box.innerHTML="";
 
-    document.getElementById("timer").innerText = "⏱️ Time: 0 sec";
+ current[index].o.forEach((option,i)=>{
+ let btn=document.createElement("button");
+ btn.className="option";
+ btn.innerText=option;
+ btn.onclick=()=>check(i,btn);
+ box.appendChild(btn);
+ });
 
-    timerInterval = setInterval(function() {
-
-        seconds++;
-
-        document.getElementById("timer").innerText =
-        "⏱️ Time: " + seconds + " sec";
-
-    }, 1000);
+ clock=setInterval(()=>{
+ time--;
+ document.getElementById("timer").innerText=time;
+ if(time<=0){
+ clearInterval(clock);
+ document.getElementById("result").innerText="वेळ संपली!";
+ disableOptions();
+ }
+ },1000);
 }
 
-function load() {
-
-    let q = data[current][index];
-
-    document.getElementById("question").innerText =
-    "❓ Q" + (index + 1) + ": " + q[0];
-
-    document.getElementById("result").innerText = "";
-
-    let box = document.getElementById("options");
-    box.innerHTML = "";
-
-    q[1].forEach((option,i) => {
-
-        let btn = document.createElement("button");
-
-        btn.innerText = "🔹 " + option;
-        btn.className = "option";
-
-        btn.onclick = function() {
-            check(i,btn);
-        };
-
-        box.appendChild(btn);
-
-    });
-
+function disableOptions(){
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
 }
 
-function check(i,btn) {
+function check(i,btn){
+ clearInterval(clock);
+ disableOptions();
 
-    let correct = data[current][index][2];
-
-    let buttons = document.querySelectorAll(".option");
-
-    buttons.forEach(b => b.disabled = true);
-
-    if(i === correct) {
-
-        score++;
-
-        document.getElementById("result").innerText =
-        "🎉✅ Correct Answer!";
-
-        btn.style.background = "lightgreen";
-
-    } else {
-
-        document.getElementById("result").innerText =
-        "❌ Wrong Answer!";
-
-        btn.style.background = "salmon";
-
-        buttons[correct].style.background = "lightgreen";
-
-    }
-
-    document.getElementById("liveScore").innerText =
-    "🏆 Score: " + score;
-
+ if(i===current[index].a){
+ score++;
+ document.getElementById("score").innerText=score;
+ btn.classList.add("correct");
+ document.getElementById("result").innerText="बरोबर उत्तर! 🎉";
+ }else{
+ btn.classList.add("wrong");
+ document.getElementById("result").innerText=
+ "चुकीचे उत्तर! योग्य उत्तर: "+current[index].o[current[index].a];
+ document.querySelectorAll(".option")[current[index].a].classList.add("correct");
+ }
 }
 
-function next() {
+function next(){
+ if(index<current.length-1){
+ index++;
+ load();
+ }else{
+ clearInterval(clock);
+ document.getElementById("question").innerText="Quiz पूर्ण झाला!";
+ document.getElementById("options").innerHTML="";
+ document.getElementById("result").innerText=
+ "तुमचा अंतिम Score: "+score+"/"+current.length+" 🏆";
+ }
+}
+</script>
 
-    index++;
+</body>
+</html><!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soham Kadam GK Quiz</title>
 
-    if(index >= data[current].length) {
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff;
+ color:#222;
+}
+header{
+ background:#087b35;
+ color:white;
+ text-align:center;
+ padding:22px 10px;
+}
+header h1{margin:0}
+.tagline{
+ color:yellow;
+ font-weight:bold;
+ margin-top:10px;
+}
+nav{
+ background:#17212b;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+nav button{
+ background:#263746;
+ color:white;
+ border:0;
+ padding:14px;
+ margin:3px;
+ border-radius:5px;
+ cursor:pointer;
+}
+nav button:hover{background:#087b35}
+section{
+ display:none;
+ max-width:1000px;
+ margin:auto;
+ padding:18px;
+}
+section.active{display:block}
+.card,.dpr-page{
+ border:1px solid #ddd;
+ border-radius:9px;
+ padding:18px;
+ margin:15px 0;
+ background:#fff;
+}
+.card{background:#f2f8f3}
+h2,h3{color:#087b35}
+.mainbtn{
+ background:#087b35;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:6px;
+ cursor:pointer;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:13px;
+ margin:8px 0;
+ background:#e9f2ec;
+ border:1px solid #a8cbb1;
+ border-radius:7px;
+ cursor:pointer;
+}
+.correct{background:#a8e6b5}
+.wrong{background:#ffbaba}
+.project-title{
+ background:#087b35;
+ color:white;
+ text-align:center;
+ padding:22px;
+ border-radius:10px;
+}
+.project-title h2{color:yellow}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:12px 0;
+}
+td,th{
+ border:1px solid #999;
+ padding:10px;
+ text-align:left;
+}
+th{background:#e2f1e5}
+.dpr-page h2{
+ border-bottom:2px solid #087b35;
+ padding-bottom:8px;
+}
+footer{
+ background:#17212b;
+ color:white;
+ text-align:center;
+ padding:18px;
+ margin-top:25px;
+}
+@media print{
+ nav,header,footer,.no-print{display:none!important}
+ section{display:block!important}
+ .dpr-page{page-break-after:always}
+}
+</style>
+</head>
 
-        clearInterval(timerInterval);
+<body>
 
-        document.getElementById("question").innerText =
-        "🎉 Quiz Completed!";
+<header>
+<h1>🏆 Soham Kadam GK Quiz 🏆</h1>
+<div class="tagline">📚 Learn | 🎮 Play | 🏆 Win ✨</div>
+</header>
 
-        document.getElementById("options").innerHTML = "";
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="start('math')">गणित Q</button>
+<button onclick="start('geo')">Geography Q</button>
+<button onclick="start('history')">History Q</button>
+<button onclick="start('shivaji')">Shivaji Maharaj Q</button>
+<button onclick="showPage('projects')">📘 My Projects</button>
+</nav>
 
-        document.getElementById("result").innerText =
-        "🏆 Final Score: " + score +
-        " / " + data[current].length +
-        " | ⏱️ " + seconds + " sec";
+<section id="home" class="active">
+<div class="card" style="text-align:center">
+<h2>Welcome to Soham Kadam GK Quiz!</h2>
+<p>ज्ञान मिळवा, प्रश्न सोडवा आणि तुमचा Score वाढवा!</p>
+<button class="mainbtn" onclick="showPage('projects')">
+📘 My Projects
+</button>
+</div>
+</section>
 
-        return;
-    }
+<section id="quiz">
+<div class="card">
+<h2 id="subject">Quiz</h2>
+<p>Score: <b id="score">0</b></p>
+<p>Time: <b id="timer">20</b> सेकंद</p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="result"></p>
+<button class="mainbtn" onclick="next()">Next Question</button>
+<button class="mainbtn" onclick="showPage('home')">Home</button>
+</div>
+</section>
 
-    load();
+<section id="projects">
 
+<div class="project-title">
+<h1>📘 MY PROJECTS</h1>
+<h2>LOOFAH NATURAL SPONGE</h2>
+<p>DETAILED PROJECT REPORT (DPR)</p>
+<p>SPACE X GROUP | 2026–27</p>
+</div>
+
+<div class="dpr-page" style="text-align:center">
+<h1>प्रकल्प अहवाल</h1>
+<h2>नैसर्गिक लूफा स्पंज निर्मिती प्रकल्प</h2>
+<h3>LOOFAH – NATURAL SPONGE</h3>
+<br>
+<p><b>शाळा:</b> न्यू इंग्लिश स्कूल, दानोलेवाडी</p>
+<p><b>वर्ग:</b> नववी</p>
+<p><b>गट:</b> SpaceX</p>
+<p><b>शैक्षणिक वर्ष:</b> 2026–27</p>
+<h3>प्रकल्पातील विद्यार्थी</h3>
+<p>समृद्धी गणेश शिंदे – Group Leader</p>
+<p>सोहम बापुरा कदम – Member</p>
+<p>ओंकार शुंगाडे – Member</p>
+<p>साहिल बोराटे – Member</p>
+<br>
+<p><b>मार्गदर्शक शिक्षक:</b> सुरेश कदम सर</p>
+</div>
+
+<div class="dpr-page">
+<h2>1. प्रमाणपत्र (Certificate)</h2>
+<p>प्रमाणित करण्यात येते की SpaceX गटातील विद्यार्थ्यांनी शैक्षणिक वर्ष 2026–27 मध्ये Loofah Natural Sponge हा प्रकल्प तयार केला आहे.</p>
+<p>या प्रकल्पामध्ये विद्यार्थ्यांनी नैसर्गिक लूफा स्पंजची माहिती, उत्पादन प्रक्रिया, खर्च, विक्री आणि नफा यांचा अभ्यास केला आहे.</p>
+<br>
+<p>शिक्षकांची सही: ______________</p>
+<p>दिनांक: ______________</p>
+</div>
+
+<div class="dpr-page">
+<h2>2. आभार प्रदर्शन</h2>
+<p>हा प्रकल्प पूर्ण करण्यासाठी मार्गदर्शन करणारे आमचे शिक्षक सुरेश कदम सर यांचे आम्ही मनःपूर्वक आभार मानतो.</p>
+<p>तसेच शाळेचे मुख्याध्यापक, पालक आणि सहकार्य करणाऱ्या सर्व व्यक्तींचे आभार मानतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>3. अनुक्रमणिका</h2>
+<table>
+<tr><th>अ.क्र.</th><th>विभाग</th></tr>
+<tr><td>1</td><td>प्रस्तावना</td></tr>
+<tr><td>2</td><td>उद्दिष्टे</td></tr>
+<tr><td>3</td><td>लूफा वनस्पतीची माहिती</td></tr>
+<tr><td>4</td><td>कच्चा माल व साहित्य</td></tr>
+<tr><td>5</td><td>उत्पादनाची माहिती</td></tr>
+<tr><td>6</td><td>उत्पादन प्रक्रिया</td></tr>
+<tr><td>7</td><td>3P Business Model</td></tr>
+<tr><td>8</td><td>गुणवत्ता व सुरक्षितता</td></tr>
+<tr><td>9</td><td>फायदे व मर्यादा</td></tr>
+<tr><td>10</td><td>उपयोग व पर्यावरण</td></tr>
+<tr><td>11</td><td>बाजारपेठ व ग्राहक</td></tr>
+<tr><td>12</td><td>चार स्पंजचा खर्च व नफा</td></tr>
+<tr><td>13</td><td>व्यवसाय नियोजन</td></tr>
+<tr><td>14</td><td>निष्कर्ष</td></tr>
+<tr><td>15</td><td>संदर्भ</td></tr>
+</table>
+</div>
+
+<div class="dpr-page">
+<h2>4. प्रस्तावना (Introduction)</h2>
+<p>आजच्या काळात अनेक वस्तू प्लास्टिक आणि कृत्रिम पदार्थांपासून तयार केल्या जातात. त्यामुळे कचऱ्याची समस्या निर्माण होऊ शकते.</p>
+<p>लूफा ही एक वेलवर्गीय वनस्पती आहे. तिचे पूर्ण वाढलेले आणि वाळलेले फळ स्वच्छ केल्यानंतर त्यातील तंतुमय जाळीचा वापर नैसर्गिक स्पंज म्हणून करता येतो.</p>
+<p>या प्रकल्पामध्ये नैसर्गिक स्पंज तयार करण्याची पद्धत, त्याची गुणवत्ता, उपयोग आणि व्यवसायाची शक्यता यांचा अभ्यास केला आहे.</p>
+</div>
+
+<div class="dpr-page">
+<h2>5. प्रकल्पाची उद्दिष्टे (Objectives)</h2>
+<ul>
+<li>लूफा वनस्पतीची माहिती मिळवणे.</li>
+<li>नैसर्गिक स्पंज तयार करण्याची प्रक्रिया समजून घेणे.</li>
+<li>स्थानिक कच्च्या मालाचा वापर अभ्यासणे.</li>
+<li>उत्पादनाची गुणवत्ता समजून घेणे.</li>
+<li>उत्पादन खर्च आणि नफा मोजणे.</li>
+<li>लघुउद्योगाची माहिती मिळवणे.</li>
+<li>पर्यावरणपूरक पर्यायांचा अभ्यास करणे.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>6. लूफा वनस्पतीची माहिती</h2>
+<p>लूफा ही Cucurbitaceae कुटुंबातील वेलवर्गीय वनस्पती आहे. तिला फळे येतात. पूर्ण वाढलेले आणि वाळलेले फळ स्वच्छ केल्यावर त्यातील तंतुमय भाग स्पंज म्हणून वापरता येतो.</p>
+<p>या वनस्पतीच्या वाढीसाठी योग्य सूर्यप्रकाश, पाणी, माती आणि आधार आवश्यक असतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>7. कच्चा माल व आवश्यक साहित्य</h2>
+<ul>
+<li>वाळलेली लूफा फळे</li>
+<li>स्वच्छ पाणी</li>
+<li>स्वच्छता साहित्य</li>
+<li>कात्री किंवा योग्य कापण्याचे साधन</li>
+<li>वाळवण्यासाठी स्वच्छ जागा</li>
+<li>पॅकिंगसाठी कागदी पिशव्या</li>
+<li>लेबल व माहितीपत्रक</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>8. उत्पादनाची माहिती (Product Details)</h2>
+<p><b>उत्पादनाचे नाव:</b> Natural Loofah Sponge</p>
+<p><b>उत्पादनाचा प्रकार:</b> नैसर्गिक तंतुमय स्पंज</p>
+<p><b>कच्चा माल:</b> वाळलेले लूफा फळ</p>
+<p>हा स्पंज आंघोळीसाठी, घरातील स्वच्छतेसाठी आणि हस्तकलेसाठी वापरता येतो. प्रत्येक उपयोगासाठी वेगळा स्पंज ठेवणे योग्य आहे.</p>
+</div>
+
+<div class="dpr-page">
+<h2>9. उत्पादन प्रक्रिया (Manufacturing Process)</h2>
+<ol>
+<li>पूर्ण वाढलेली लूफा फळे निवडणे.</li>
+<li>फळे योग्य प्रकारे वाळवणे.</li>
+<li>बाहेरील सुकलेले आवरण काढणे.</li>
+<li>बिया वेगळ्या करणे.</li>
+<li>तंतुमय भाग स्वच्छ पाण्याने धुणे.</li>
+<li>स्पंज पूर्णपणे वाळवणे.</li>
+<li>आवश्यक आकारात तयार करणे.</li>
+<li>स्वच्छ पॅकिंग करून लेबल लावणे.</li>
+</ol>
+<p><b>सुरक्षितता:</b> कात्री व इतर साधनांचा वापर शिक्षक किंवा मोठ्या व्यक्तींच्या मार्गदर्शनाखाली करावा.</p>
+</div>
+
+<div class="dpr-page">
+<h2>10. 3P Business Model</h2>
+<h3>1. PRODUCT – उत्पादन</h3>
+<p>नैसर्गिक लूफा स्पंज तयार करणे आणि ग्राहकांना उपलब्ध करून देणे.</p>
+<h3>2. PROCESS – प्रक्रिया</h3>
+<p>लूफा फळांची निवड, वाळवणे, स्वच्छता, आकार देणे आणि पॅकिंग करणे.</p>
+<h3>3. PROFIT – नफा</h3>
+<p>एकूण विक्री रकमेतून एकूण खर्च वजा केल्यानंतर नफा मिळतो.</p>
+<p><b>नफा = एकूण विक्री – एकूण खर्च</b></p>
+</div>
+
+<div class="dpr-page">
+<h2>11. गुणवत्ता व सुरक्षितता</h2>
+<ul>
+<li>स्पंज स्वच्छ आणि पूर्णपणे वाळलेला असावा.</li>
+<li>त्याला बुरशी किंवा कुबट वास नसावा.</li>
+<li>पॅकिंग स्वच्छ असावे.</li>
+<li>वापरानंतर स्पंज धुऊन हवेशीर जागी वाळवावा.</li>
+<li>त्वचेवर त्रास जाणवल्यास वापरणे थांबवावे.</li>
+<li>वेगवेगळ्या उपयोगांसाठी वेगळे स्पंज ठेवावेत.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>12. फायदे व मर्यादा</h2>
+<h3>फायदे</h3>
+<ul>
+<li>वनस्पतीपासून मिळणारा नैसर्गिक पदार्थ.</li>
+<li>योग्य परिस्थितीत जैवविघटनशील होऊ शकतो.</li>
+<li>स्थानिक उत्पादनाची संधी.</li>
+<li>हस्तकला व स्वच्छतेसाठी उपयोग.</li>
+</ul>
+<h3>मर्यादा</h3>
+<ul>
+<li>योग्य वाळवण आणि साठवण आवश्यक.</li>
+<li>ओलावा राहिल्यास बुरशी येऊ शकते.</li>
+<li>प्रत्येक फळाचा आकार सारखा नसतो.</li>
+<li>बाजारातील मागणी बदलू शकते.</li>
+</ul>
+</div>
+
+<div class="dpr-page">
+<h2>13. उपयोग व पर्यावरणीय फायदे</h2>
+<p>लूफा स्पंजचा वापर आंघोळीसाठी, घरातील स्वच्छतेसाठी आणि सजावटीच्या वस्तू तयार करण्यासाठी करता येतो.</p>
+<p>वनस्पतीजन्य तंतूंचा वापर केल्यामुळे काही कृत्रिम स्पंजना पर्याय मिळू शकतो. योग्य परिस्थितीत लूफा तंतूंचे जैवविघटन होऊ शकते.</p>
+<p>मात्र उत्पादन, वाहतूक आणि पॅकेजिंग यांचाही पर्यावरणावर परिणाम होऊ शकतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>14. बाजारपेठ व विक्री नियोजन</h2>
+<h3>संभाव्य ग्राहक</h3>
+<ul>
+<li>घरगुती ग्राहक</li>
+<li>स्थानिक दुकाने</li>
+<li>नैसर्गिक उत्पादनांमध्ये रस असणारे ग्राहक</li>
+<li>हस्तकला करणारे लोक</li>
+</ul>
+<h3>विक्रीची ठिकाणे</h3>
+<ul>
+<li>स्थानिक बाजारपेठ</li>
+<li>शाळेचे प्रदर्शन</li>
+<li>स्थानिक दुकाने</li>
+</ul>
+<p>विक्री करण्यापूर्वी ग्राहकांची मागणी, उत्पादनाची गुणवत्ता आणि योग्य किंमत तपासावी.</p>
+</div>
+
+<div class="dpr-page">
+<h2>15. चार Loofah Sponge तयार करण्याचा खर्च</h2>
+<table>
+<tr><th>खर्चाचा प्रकार</th><th>रक्कम</th></tr>
+<tr><td>4 लूफा फळे</td><td>₹40</td></tr>
+<tr><td>स्वच्छता साहित्य</td><td>₹5</td></tr>
+<tr><td>पाणी व वीज</td><td>₹5</td></tr>
+<tr><td>पॅकिंग</td><td>₹20</td></tr>
+<tr><td>लेबल</td><td>₹5</td></tr>
+<tr><td>वाहतूक</td><td>₹10</td></tr>
+<tr><td>मजुरीचा अंदाज</td><td>₹20</td></tr>
+<tr><th>एकूण खर्च</th><th>₹105</th></tr>
+</table>
+
+<h3>विक्री आणि नफा</h3>
+<table>
+<tr><th>माहिती</th><th>रक्कम</th></tr>
+<tr><td>तयार स्पंज</td><td>4</td></tr>
+<tr><td>एका स्पंजची विक्री किंमत</td><td>₹40</td></tr>
+<tr><td>एकूण विक्री</td><td>₹160</td></tr>
+<tr><td>एकूण खर्च</td><td>₹105</td></tr>
+<tr><th>एकूण नफा</th><th>₹55</th></tr>
+</table>
+
+<p><b>गणना:</b></p>
+<p>एकूण विक्री = 4 × ₹40 = ₹160</p>
+<p>नफा = ₹160 - ₹105 = ₹55</p>
+<p>एका स्पंजचा अंदाजे खर्च = ₹105 ÷ 4 = ₹26.25</p>
+<p><b>टीप:</b> वरील रक्कम केवळ उदाहरणासाठी आहे. प्रत्यक्ष खर्च स्थानिक दरांनुसार बदलू शकतो.</p>
+</div>
+
+<div class="dpr-page">
+<h2>16. व्यवसाय नियोजन (Business Planning)</h2>
+<table>
+<tr><th>टप्पा</th><th>काम</th></tr>
+<tr><td>1</td><td>बाजारपेठेचा अभ्यास</td></tr>
+<tr><td>2</td><td>कच्च्या मालाची उपलब्धता</td></tr>
+<tr><td>3</td><td>उत्पादन तयार करणे</td></tr>
+<tr><td>4</td><td>गुणवत्ता तपासणे</td></tr>
+<tr><td>5</td><td>पॅकिंग करणे</td></tr>
+<tr><td>6</td><td>विक्री किंमत ठरवणे</td></tr>
+<tr><td>7</td><td>विक्री व नफा मोजणे</td></tr>
+</table>
+</div>
+
+<div class="dpr-page">
+<h2>17. निष्कर्ष (Conclusion)</h2>
+<p>या प्रकल्पातून आम्हाला लूफा वनस्पतीपासून नैसर्गिक स्पंज तयार करण्याची माहिती मिळाली. तसेच उत्पादन प्रक्रिया, गुणवत्ता, बाजारपेठ आणि खर्च-नफा यांचा अभ्यास करता आला.</p>
+<p>नैसर्गिक साधनसंपत्तीचा योग्य वापर करून लघुउद्योगाची संधी निर्माण होऊ शकते, हे या प्रकल्पातून समजले.</p>
+</div>
+
+<div class="dpr-page">
+<h2>18. संदर्भ (References)</h2>
+<ul>
+<li>शालेय विज्ञान पाठ्यपुस्तक</li>
+<li>शिक्षकांचे मार्गदर्शन</li>
+<li>लूफा वनस्पतीविषयी शैक्षणिक माहिती</li>
+<li>कृषीविषयक संदर्भ साहित्य</li>
+</ul>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>धन्यवाद!</h2>
+<h3>SPACE X GROUP</h3>
+<p>New English School, Danolewadi</p>
+<button class="mainbtn no-print" onclick="window.print()">
+📄 Print / Save PDF
+</button>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Soham Kadam | Learn.Play.Win</p>
+</footer>
+
+<script>
+const data={
+math:[
+{q:"5 + 7 किती?",o:["10","12","13","14"],a:1},
+{q:"10 × 5 किती?",o:["40","45","50","55"],a:2},
+{q:"100 ÷ 10 किती?",o:["5","10","15","20"],a:1},
+{q:"5 चा वर्ग किती?",o:["10","15","20","25"],a:3},
+{q:"12 + 8 किती?",o:["18","19","20","21"],a:2}
+],
+geo:[
+{q:"महाराष्ट्राची राजधानी कोणती?",o:["पुणे","मुंबई","नाशिक","नागपूर"],a:1},
+{q:"भारताचे क्षेत्रफळाने सर्वात मोठे राज्य कोणते?",o:["महाराष्ट्र","राजस्थान","गोवा","केरळ"],a:1},
+{q:"सह्याद्री पर्वत कोणत्या भागात आहे?",o:["पश्चिम भारत","उत्तर भारत","पूर्व भारत","दक्षिण भारत"],a:0},
+{q:"भारताचा राष्ट्रीय प्राणी कोणता?",o:["सिंह","वाघ","हत्ती","घोडा"],a:1},
+{q:"गोदावरी नदीचा उगम कुठे होतो?",o:["महाबळेश्वर","त्र्यंबकेश्वर","पुणे","सातारा"],a:1}
+],
+history:[
+{q:"भारताला स्वातंत्र्य कधी मिळाले?",o:["1945","1946","1947","1950"],a:2},
+{q:"भारतीय संविधान कधी लागू झाले?",o:["15 ऑगस्ट","26 जानेवारी","2 ऑक्टोबर","1 मे"],a:1},
+{q:"महात्मा गांधी यांना काय म्हणतात?",o:["नेताजी","राष्ट्रपिता","लोकमान्य","गुरुजी"],a:1},
+{q:"ताजमहाल कोणी बांधला?",o:["अकबर","शाहजहान","बाबर","औरंगजेब"],a:1},
+{q:"भारत छोडो आंदोलन कोणत्या वर्षी झाले?",o:["1920","1930","1942","1947"],a:2}
+],
+shivaji:[
+{q:"छत्रपती शिवाजी महाराजांचा जन्म कुठे झाला?",o:["रायगड","शिवनेरी","प्रतापगड","सिंहगड"],a:1},
+{q:"शिवाजी महाराजांच्या आईचे नाव काय?",o:["ताराबाई","जिजाबाई","येसूबाई","सईबाई"],a:1},
+{q:"शिवाजी महाराजांचा राज्याभिषेक कुठे झाला?",o:["रायगड","पन्हाळा","शिवनेरी","राजगड"],a:0},
+{q:"शिवाजी महाराजांचे वडील कोण?",o:["शहाजी राजे","संभाजी राजे","मालोजी राजे","बाजीराव"],a:0},
+{q:"शिवाजी महाराजांची राजधानी कोणती होती?",o:["पुणे","रायगड","सातारा","कोल्हापूर"],a:1}
+]
+};
+
+let current=[],index=0,score=0,time=20,clock;
+
+function showPage(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ clearInterval(clock);
+ window.scrollTo(0,0);
 }
 
-function toggleMusic() {
-
-    let music = document.getElementById("music");
-
-    if(music.paused) {
-        music.play();
-    } else {
-        music.pause();
-    }
-
+function start(type){
+ current=data[type];
+ index=0;
+ score=0;
+ document.getElementById("score").innerText=score;
+ const names={
+ math:"गणित Quiz",
+ geo:"Geography Quiz",
+ history:"History Quiz",
+ shivaji:"Shivaji Maharaj Quiz"
+ };
+ document.getElementById("subject").innerText=names[type];
+ showPage("quiz");
+ load();
 }
 
+function load(){
+ clearInterval(clock);
+ time=20;
+ document.getElementById("timer").innerText=time;
+ document.getElementById("result").innerText="";
+ document.getElementById("question").innerText=
+ "Question "+(index+1)+"/"+current.length+": "+current[index].q;
+
+ let box=document.getElementById("options");
+ box.innerHTML="";
+
+ current[index].o.forEach((option,i)=>{
+ let btn=document.createElement("button");
+ btn.className="option";
+ btn.innerText=option;
+ btn.onclick=()=>check(i,btn);
+ box.appendChild(btn);
+ });
+
+ clock=setInterval(()=>{
+ time--;
+ document.getElementById("timer").innerText=time;
+ if(time<=0){
+ clearInterval(clock);
+ document.getElementById("result").innerText="वेळ संपली!";
+ disableOptions();
+ }
+ },1000);
+}
+
+function disableOptions(){
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+}
+
+function check(i,btn){
+ clearInterval(clock);
+ disableOptions();
+
+ if(i===current[index].a){
+ score++;
+ document.getElementById("score").innerText=score;
+ btn.classList.add("correct");
+ document.getElementById("result").innerText="बरोबर उत्तर! 🎉";
+ }else{
+ btn.classList.add("wrong");
+ document.getElementById("result").innerText=
+ "चुकीचेyy उत्तर! योग्य उत्तर: "+current[index].o[current[index].a];
+ document.querySelectorAll(".option")[current[index].a].classList.add("correct");
+ }
+}
+
+function next(){
+ if(index<current.length-1){
+ index++;
+ load();
+ }else{
+ clearInterval(clock);
+ document.getElementById("question").innerText="Quiz पूर्ण झाला!";
+ document.getElementById("options").innerHTML="";
+ document.getElementById("result").innerText=
+ "तुमचा अंतिम Score: "+score+"/"+current.length+" 🏆";
+ }
+}
 </script>
 
 </body>
